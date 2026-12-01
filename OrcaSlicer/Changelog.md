@@ -1,5 +1,17 @@
 # Changelog — Profils Namma OrcaSlicer
 
+## 01/12/2026 — version 01.01.06.00 (modifications du 01/12/2026)
+
+Bundle : `Namma 01_12_2026.zip` (`Namma.json` + `Namma/`, plus le guide `Installation_profils_OrcaSlicer_NAMMA_2.0.pdf` et les notes de version clients `Nouveautés 01_12_2026.txt`). Il remplace `Namma 25_11_2026.zip`.
+
+### Modifications
+
+- **Start G-code ANA et Lucy : paramètres `K` / `L` omis si la note filament est vide.** Un filament non Namma (ex. `Generic PLA @System`) n'a pas de `filament_notes`, et la macro recevait alors `K""` / `L""`. Les paramètres ne sont désormais envoyés que si la note n'est pas vide :
+  - `fdm_ana_common` : `{if is_extruder_used[i] && filament_notes[i] != ""}` pour K (tête 1) et L (tête 2) ;
+  - `fdm_lucy_common` : `{if filament_notes[0] != ""}` pour K ;
+  - Modes Copie / Miroir (ANA 300, 300 V2, 600) : K et L ensemble, sous `{if filament_notes[0] != ""}`.
+  - Testé le 01/12/2026 sous OrcaSlicer 2.5.3 (Generic PLA sur une tête, filament Namma sur l'autre).
+
 ## 25/11/2026 — version 01.01.05.00 (modifications du 25/11/2026)
 
 Bundle : `Namma 25_11_2026.zip` (`Namma.json` + `Namma/`, plus le guide `Installation_profils_OrcaSlicer_NAMMA_2.0.pdf` et les notes de version clients `Nouveautés 25_11_2026.txt`). Il remplace `Namma 24_11_2026.zip`.

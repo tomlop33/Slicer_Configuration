@@ -1,0 +1,22 @@
+Profils Namma pour OrcaSlicer
+Mise à jour du 01/12/2026 (version 01.01.06.00)
+=================================================
+
+QUOI DE NEUF ?
+
+- ANA et Lucy : meilleure prise en charge des filaments non Namma
+  (par exemple « Generic PLA » d'OrcaSlicer). Le début du fichier
+  d'impression ne transmet plus d'information de matière vide à la
+  machine lorsque le filament choisi n'est pas un profil Namma.
+  Cela concerne aussi les modes Copie et Miroir des ANA 300, ANA 300 V2
+  et ANA 600.
+
+- Profils testés avec OrcaSlicer 2.5.3.
+
+
+INSTALLATION
+
+Fermez OrcaSlicer, puis suivez le guide « Installation_profils_OrcaSlicer_NAMMA_2.0.pdf »
+joint à ce dossier. Au prochain démarrage, OrcaSlicer détecte la nouvelle
+version et met les profils à jour tout seul. Vos profils personnels ne sont
+pas modifiés.
