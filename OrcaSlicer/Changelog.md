@@ -1,5 +1,14 @@
 # Changelog — Profils Namma OrcaSlicer
 
+## 04/12/2026 — version 01.01.07.00 (en cours, non livrée)
+
+Corrections demandées par la vérification des profils d'OrcaSlicer (`orca_profile_tool.py check`), pour l'intégration du bundle dans OrcaSlicer (PR OrcaSlicer/OrcaSlicer#18144).
+
+### Modifications
+
+- **Granulé générique EVA 3DP25 renommé** `Namma Granulé Générique @Namma EVA <500|1000> - 3DP25 - 3.0 nozzle` (fichiers, `Namma.json`, `default_materials` des machine_model 3DP25). OrcaSlicer exige qu'un même nom de filament (`Namma Granulé`) ait le même `filament_type` partout : celui de l'ANA 300G est en PETG, le générique EVA en ABS.
+- **Limites machine des ANA 300, 300 HT et 300G** (9 variantes buse) : les tableaux `machine_max_*` passent de 2 à 4 valeurs (mêmes valeurs répétées). Avec 2 extrudeurs, OrcaSlicer attend 2 valeurs (normal / silencieux) par extrudeur. Aucun effet à l'impression (`emit_machine_limits_to_gcode` = 0).
+
 ## 01/12/2026 — version 01.01.06.00 (modifications du 01/12/2026)
 
 Bundle : `Namma 01_12_2026.zip` (`Namma.json` + `Namma/`, plus le guide `Installation_profils_OrcaSlicer_NAMMA_2.0.pdf` et les notes de version clients `Nouveautés 01_12_2026.txt`). Il remplace `Namma 25_11_2026.zip`.

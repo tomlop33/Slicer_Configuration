@@ -32,7 +32,7 @@ OrcaSlicer/
    - `from` vaut toujours `"system"`.
    - `instantiation` vaut `"false"` pour les profils de base `fdm_*` (non visibles) et `"true"` pour les profils sélectionnables.
 5. Valeurs : **toujours des chaînes** (`"0.4"`, `"1"`, `"50%"`), y compris les nombres et les booléens (`"0"`/`"1"`).
-   - Les paramètres par extrudeur ou par filament sont des **tableaux** (`["0.95"]`). Pour les machines à 2 extrudeurs (ANA), il faut 2 valeurs (`["1500", "1500"]`).
+   - Les paramètres par extrudeur ou par filament sont des **tableaux** (`["0.95"]`). Pour les machines à 2 extrudeurs (ANA), il faut 2 valeurs (`["1500", "1500"]`), sauf les limites `machine_max_*` qui prennent 2 valeurs (normal / silencieux) **par extrudeur**, soit 4 (`["1500", "1500", "1500", "1500"]`), sinon `orca_profile_tool.py check` les rejette.
    - `"nil"` signifie « hériter de la valeur machine » (champs `filament_retract_*`, `filament_wipe`, …).
 6. **Ne surcharger que les clés qui diffèrent du parent** : les profils finaux restent courts. Une valeur identique chez tous les enfants d'une base va dans cette base. `filament_vendor` et `enable_pressure_advance` sont définis dans les bases `fdm_filament_*`, il ne faut pas les recopier. Vérifier après chaque série de modifications qu'aucune clé ne répète la valeur héritée.
    - ⚠️ **Exceptions, à toujours écrire dans le fichier même si la valeur est identique au parent.** L'écran de sélection des imprimantes d'OrcaSlicer (`GuideFrame::LoadProfileFamily`) lit ces clés **sans suivre l'héritage** : `nozzle_diameter`, `printer_model`, `printer_variant` et `instantiation` dans chaque variante machine ; `instantiation` et `compatible_printers` dans chaque profil filament. S'il en manque une, l'écran de sélection des imprimantes plante (« type must be string, but is null »). Le 06/10/2026, `nozzle_diameter` retiré des buses 0.4 a provoqué ce plantage.
@@ -99,7 +99,7 @@ Les champs sont `type: "machine_model"`, `name`, `model_id`, `nozzle_diameter` (
 ## Filaments (`filament/`)
 
 - **Nom** : `Namma N-<MATIÈRE> @Namma <Modèle>[ <buse> nozzle]`
-  - matières : `N-PLA`, `N-PLX`, `N-ABS`, `N-ABS-INDUS`, `N-ASA`, `N-PETG`, `N-PETG-CF`, `N-PETG-GF`, `N-PETG-GF UV`, `N-PETG-ESD`, `N-PC`, `N-TPU`, `N-PAHT CF`, `N-PPA CF`, `N-PPS CF`, `N-PEEK`, `N-PEI`, `N-BVOH`, `N-PVA`, `N-Soluble 90`, `N-Soluble 111`, `N-Soluble 150`, `N-EASY FOOD`, `N-EASY V0`, et en granulés (EVA 3DP25 uniquement) `N-ABS-CF Granulé`, `N-PC-ABS-GF Granulé`, `N-PLA Granulé`, `N-PETG Granulé` et `Granulé` (générique, nommé `Namma Granulé @...` comme celui de l'ANA 300G).
+  - matières : `N-PLA`, `N-PLX`, `N-ABS`, `N-ABS-INDUS`, `N-ASA`, `N-PETG`, `N-PETG-CF`, `N-PETG-GF`, `N-PETG-GF UV`, `N-PETG-ESD`, `N-PC`, `N-TPU`, `N-PAHT CF`, `N-PPA CF`, `N-PPS CF`, `N-PEEK`, `N-PEI`, `N-BVOH`, `N-PVA`, `N-Soluble 90`, `N-Soluble 111`, `N-Soluble 150`, `N-EASY FOOD`, `N-EASY V0`, et en granulés (EVA 3DP25 uniquement) `N-ABS-CF Granulé`, `N-PC-ABS-GF Granulé`, `N-PLA Granulé`, `N-PETG Granulé` et `Granulé Générique` (générique EVA, nommé `Namma Granulé Générique @...` ; `Namma Granulé` est réservé à l'ANA 300G, type PETG : OrcaSlicer exige qu'un même nom de filament ait le même `filament_type` partout).
   - ⚠️ Côté filament, les modèles s'écrivent **collés** : `ANA 300V2` et `ANA 300HT`, alors que les machines utilisent `ANA 300 V2` et `ANA 300 HT`. Conserver cette convention pour rester cohérent avec l'existant. Le lien réel se fait par `compatible_printers`.
   - EVA : nom complet avec la tête (`@Namma EVA 500 - 3DF09 - 1.2 nozzle`).
 - **Hiérarchie** :
